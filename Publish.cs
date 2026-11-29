@@ -361,7 +361,7 @@ string CreatePublishManifest(string vsixPath)
   ""$schema"": ""http://json.schemastore.org/vsix-publish"",
   ""categories"": [ ""programming languages"", ""coding"" ],
   ""identity"": {{
-    ""internalName"": ""{ExtensionId}""
+    ""internalName"": ""WgslLanguageSupport""
   }},
   ""overview"": ""README.md"",
   ""priceCategory"": ""free"",
