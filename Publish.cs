@@ -57,7 +57,7 @@ const string PublisherName = "PanoramicData";
 const string ExtensionId = "PanoramicData.VisualStudio.WgslLanguageSupport";
 
 // Parse arguments
-var cliArgs = Environment.GetCommandLineArgs().Skip(2).ToArray(); // Skip "dotnet" and script name
+var cliArgs = args;
 var version = cliArgs.FirstOrDefault(a => !a.StartsWith("--"));
 var shouldUpload = cliArgs.Contains("--upload");
 var skipTests = cliArgs.Contains("--skip-tests");
