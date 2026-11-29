@@ -238,7 +238,7 @@ async Task BuildExtensionAsync()
     var msbuild = FindMSBuild();
     var result = await RunCommandAsync(
         msbuild,
-        $"\"{SolutionFile}\" /t:Rebuild /p:Configuration=Release /p:Platform=\"Any CPU\" /v:minimal /nologo");
+        $"\"{SolutionFile}\" /restore /t:Rebuild /p:Configuration=Release /p:Platform=\"Any CPU\" /v:minimal /nologo");
     
     if (result != 0)
         throw new Exception("Build failed");
@@ -359,7 +359,7 @@ string CreatePublishManifest(string vsixPath)
 {
     var manifest = $@"{{
   ""$schema"": ""http://json.schemastore.org/vsix-publish"",
-  ""categories"": [ ""Languages"", ""Coding Assistance"" ],
+  ""categories"": [ ""programming languages"", ""coding"" ],
   ""identity"": {{
     ""internalName"": ""{ExtensionId}""
   }},
