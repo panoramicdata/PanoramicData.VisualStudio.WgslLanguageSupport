@@ -5,6 +5,12 @@ All notable changes to the WGSL Language Support extension will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Publish.cs compiles again and no longer rewrites every Version attribute in the VSIX manifest
+- Resolved Codacy command-injection findings in the developer scripts (no change to the extension)
+
 ## [1.0.0] - 2024-11-22
 
 ### Added
