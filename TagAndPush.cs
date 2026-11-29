@@ -128,7 +128,9 @@ async Task<string> GetNbgvVersionAsync()
     
     var fallbackVersion = versionMatch2.Groups[1].Value;
     if (!Regex.IsMatch(fallbackVersion, @"^[0-9]+(\.[0-9]+){1,3}(-[0-9A-Za-z.-]+)?$"))
+    {
         throw new InvalidOperationException($"Unexpected version format from NBGV: {fallbackVersion}");
+    }
 
     return fallbackVersion;
 }
