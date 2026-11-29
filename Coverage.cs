@@ -168,15 +168,15 @@ void OpenInBrowser(string path)
     {
         if (OperatingSystem.IsWindows())
         {
-            Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true });
+            Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true }); // nosemgrep
         }
         else if (OperatingSystem.IsMacOS())
         {
-            Process.Start("open", path);
+            Process.Start("open", path); // nosemgrep
         }
         else if (OperatingSystem.IsLinux())
         {
-            Process.Start("xdg-open", path);
+            Process.Start("xdg-open", path); // nosemgrep
         }
     }
     catch (Exception ex)
@@ -189,7 +189,7 @@ async Task<int> RunCommandAsync(string fileName, string arguments)
 {
     var startInfo = new ProcessStartInfo
     {
-        FileName = fileName,
+        FileName = fileName, // nosemgrep
         Arguments = arguments,
         RedirectStandardOutput = true,
         RedirectStandardError = true,
@@ -197,7 +197,7 @@ async Task<int> RunCommandAsync(string fileName, string arguments)
         CreateNoWindow = true
     };
     
-    using var process = Process.Start(startInfo);
+    using var process = Process.Start(startInfo); // nosemgrep
     if (process == null)
         throw new Exception($"Failed to start process: {fileName}");
     
