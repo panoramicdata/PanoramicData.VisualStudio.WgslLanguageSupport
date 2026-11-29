@@ -57,10 +57,10 @@ const string PublisherName = "PanoramicData";
 const string ExtensionId = "PanoramicData.VisualStudio.WgslLanguageSupport";
 
 // Parse arguments
-var args = Environment.GetCommandLineArgs().Skip(2).ToArray(); // Skip "dotnet" and script name
-var version = args.FirstOrDefault(a => !a.StartsWith("--"));
-var shouldUpload = args.Contains("--upload");
-var skipTests = args.Contains("--skip-tests");
+var cliArgs = Environment.GetCommandLineArgs().Skip(2).ToArray(); // Skip "dotnet" and script name
+var version = cliArgs.FirstOrDefault(a => !a.StartsWith("--"));
+var shouldUpload = cliArgs.Contains("--upload");
+var skipTests = cliArgs.Contains("--skip-tests");
 
 Console.WriteLine("??????????????????????????????????????????????????????????????????");
 Console.WriteLine("?  WGSL Language Support - Visual Studio Extension Publisher    ?");
@@ -101,9 +101,7 @@ async Task PublishExtensionAsync()
         Console.WriteLine("\n??  Step 3: SKIPPED - Unit tests");
     }
     
-    // Step 4: Update version in manifest
-    Console.WriteLine("\n?? Step 4: Updating version in manifest...");
-    await UpdateManifestVersionAsync(version);
+    // Step 4: version is stamped at build time by Nerdbank.GitVersioning (GetBuildVersion)
     
     // Step 5: Build in Release mode
     Console.WriteLine("\n?? Step 5: Building extension (Release)...");
@@ -197,7 +195,7 @@ async Task<string> GetVersionAsync(string? providedVersion)
     }
     
     // Get version from NBGV (same logic as TagAndPush.cs)
-    var result = await RunCommandAsync("nbgv", "get-version -f json", captureOutput: true);
+    var result = await RunCommandWithOutputAsync("nbgv", "get-version -f json", captureOutput: true);
     
     // Try to get SemVer2 version first (includes build metadata like 1.0.123)
     var semVer2Match = System.Text.RegularExpressions.Regex.Match(result.Output, @"""SemVer2""\s*:\s*""([^""]+)""");
@@ -222,18 +220,6 @@ async Task<string> GetVersionAsync(string? providedVersion)
     }
     
     return versionMatch2.Groups[1].Value;
-}
-
-async Task UpdateManifestVersionAsync(string newVersion)
-{
-    var manifest = await File.ReadAllTextAsync(ManifestFile);
-    var updated = System.Text.RegularExpressions.Regex.Replace(
-        manifest,
-        @"Version=""[^""]+""",
-        $"Version=\"{newVersion}\"");
-    
-    await File.WriteAllTextAsync(ManifestFile, updated);
-    Console.WriteLine($"   ? Updated manifest to version {newVersion}");
 }
 
 async Task RunTestsAsync()
@@ -455,10 +441,10 @@ bool IsCommandAvailable(string command)
 
 async Task<int> RunCommandAsync(string fileName, string arguments)
 {
-    return (await RunCommandAsync(fileName, arguments, captureOutput: false)).ExitCode;
+    return (await RunCommandWithOutputAsync(fileName, arguments, captureOutput: false)).ExitCode;
 }
 
-async Task<(int ExitCode, string Output)> RunCommandAsync(string fileName, string arguments, bool captureOutput)
+async Task<(int ExitCode, string Output)> RunCommandWithOutputAsync(string fileName, string arguments, bool captureOutput)
 {
     var startInfo = new ProcessStartInfo
     {
