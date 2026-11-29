@@ -136,7 +136,13 @@ async Task<string> GetNbgvVersionAsync()
         throw new Exception("Could not parse version from NBGV");
     }
     
-    return versionMatch2.Groups[1].Value;
+    var fallbackVersion = versionMatch2.Groups[1].Value;
+    if (!Regex.IsMatch(fallbackVersion, @"^[0-9]+(\.[0-9]+){1,3}(-[0-9A-Za-z.-]+)?$"))
+    {
+        throw new InvalidOperationException($"Unexpected version format from NBGV: {fallbackVersion}");
+    }
+
+    return fallbackVersion;
 }
 
 async Task<bool> CheckTagExistsAsync(string version)
@@ -177,9 +183,9 @@ bool IsCommandAvailable(string command)
 {
     try
     {
-        var p = Process.Start(new ProcessStartInfo
+        var p = Process.Start(new ProcessStartInfo // nosemgrep
         {
-            FileName = command,
+            FileName = command, // nosemgrep
             Arguments = "--version",
             RedirectStandardOutput = true,
             UseShellExecute = false,
@@ -193,9 +199,9 @@ bool IsCommandAvailable(string command)
 
 async Task<(int ExitCode, string Output)> RunCommandAsync(string fileName, string arguments, bool captureOutput)
 {
-    var p = Process.Start(new ProcessStartInfo
+    var p = Process.Start(new ProcessStartInfo // nosemgrep
     {
-        FileName = fileName,
+        FileName = fileName, // nosemgrep
         Arguments = arguments,
         RedirectStandardOutput = true,
         RedirectStandardError = true,

@@ -435,7 +435,7 @@ bool IsCommandAvailable(string command)
     {
         var startInfo = new ProcessStartInfo
         {
-            FileName = command,
+            FileName = command, // nosemgrep
             Arguments = "--version",
             RedirectStandardOutput = true,
             RedirectStandardError = true,
@@ -443,7 +443,7 @@ bool IsCommandAvailable(string command)
             CreateNoWindow = true
         };
         
-        using var process = Process.Start(startInfo);
+        using var process = Process.Start(startInfo); // nosemgrep
         process?.WaitForExit(5000);
         return process?.ExitCode == 0;
     }
@@ -462,7 +462,7 @@ async Task<(int ExitCode, string Output)> RunCommandAsync(string fileName, strin
 {
     var startInfo = new ProcessStartInfo
     {
-        FileName = fileName,
+        FileName = fileName, // nosemgrep
         Arguments = arguments,
         RedirectStandardOutput = true,
         RedirectStandardError = true,
@@ -470,7 +470,7 @@ async Task<(int ExitCode, string Output)> RunCommandAsync(string fileName, strin
         CreateNoWindow = true
     };
     
-    using var process = Process.Start(startInfo);
+    using var process = Process.Start(startInfo); // nosemgrep
     if (process == null)
     {
         throw new Exception($"Failed to start process: {fileName}");

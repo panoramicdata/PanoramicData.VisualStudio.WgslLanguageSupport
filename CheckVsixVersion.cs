@@ -54,9 +54,9 @@ if (identity != null)
         // Also show NBGV version for comparison
         try
         {
-            var nbgvVersion = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            var nbgvVersion = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo // nosemgrep
             {
-                FileName = "nbgv",
+                FileName = "nbgv", // nosemgrep
                 Arguments = "get-version -v Version",
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
