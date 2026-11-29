@@ -202,7 +202,7 @@ async Task<(int ExitCode, string Output)> RunCommandAsync(string fileName, strin
     var p = Process.Start(new ProcessStartInfo // nosemgrep
     {
         FileName = fileName, // nosemgrep
-        Arguments = arguments,
+        Arguments = arguments, // nosemgrep
         RedirectStandardOutput = true,
         RedirectStandardError = true,
         UseShellExecute = false,

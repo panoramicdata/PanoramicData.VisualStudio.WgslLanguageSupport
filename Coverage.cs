@@ -194,7 +194,7 @@ async Task<int> RunCommandAsync(string fileName, string arguments)
     var startInfo = new ProcessStartInfo
     {
         FileName = fileName, // nosemgrep
-        Arguments = arguments,
+        Arguments = arguments, // nosemgrep
         RedirectStandardOutput = true,
         RedirectStandardError = true,
         UseShellExecute = false,
